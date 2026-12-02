@@ -1,0 +1,22 @@
+# secrets – NEVER commit
+.env
+*.env
+!.env.example
+terraform.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Python
+.venv/
+__pycache__/
+
+# dbt
+transformation/dbt/target/
+transformation/dbt/logs/
+transformation/dbt/dbt_packages/
+transformation/dbt/.user.yml
+
+# Airflow (local)
+transformation/logs/

@@ -1,0 +1,4 @@
+rate_type,market,side,description
+banknote_buy,banknote,buy,"Price the bank pays for 1 foreign banknote unit (achatClientele, CoursBBE)"
+banknote_sell,banknote,sell,"Price the bank sells 1 foreign banknote unit at (venteClientele, CoursBBE)"
+transfer_mid,transfer,mid,"Interbank mid rate for transfers (moyen, CoursVirement)"

@@ -1,0 +1,17 @@
+# Single source of truth: read by Terraform (yamldecode) AND by the Python collector.
+project_id: salma-capstone-516220
+region: europe-west1
+
+bucket_name: salma-capstone-516220-mad-landing   # bucket names are global: prefixed with the project id
+landing_prefix: bam                              # gs://<bucket>/bam/<endpoint>/<date>.json
+
+raw_dataset: mad_raw          # landing tables (loaded by the collector)
+raw_table: exchange_rates
+dbt_dataset: mad_dbt          # dbt models (curated + marts)
+snapshot_dataset: mad_snapshots
+
+api:
+  base_url: https://api.centralbankofmorocco.ma/cours/Version1/api
+  endpoints:
+    - CoursBBE        # banknotes: achatClientele / venteClientele
+    - CoursVirement   # transfers: moyen (mid rate)

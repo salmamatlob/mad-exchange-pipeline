@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: bq1_eur_usd_daily_trend
+    description: "Q1 - How did the dirham move against EUR and USD, day by day?"
+  - name: bq2_banknote_counter_margin
+    description: "Q2 - Which currency has the widest counter margin (sell vs buy) on the latest day?"
+  - name: bq3_currency_volatility
+    description: "Q3 - Which currencies were the most volatile against the dirham?"
+  - name: bq4_cash_premium_vs_transfer
+    description: "Q4 - How much more does foreign cash cost than the official transfer rate?"

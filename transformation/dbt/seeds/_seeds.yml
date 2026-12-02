@@ -1,0 +1,12 @@
+version: 2
+seeds:
+  - name: currency_reference
+    description: "Static reference: name, country and region of each currency quoted by Bank Al-Maghrib."
+    columns:
+      - name: currency_code
+        data_tests: [unique, not_null]
+  - name: rate_types
+    description: "The 3 kinds of rates the pipeline tracks."
+    columns:
+      - name: rate_type
+        data_tests: [unique, not_null]

@@ -1,0 +1,13 @@
+# No secret here: auth = your gcloud login (gcloud auth application-default login).
+# Project / dataset / region come from collect/config/pipeline.yaml via run_dbt.py.
+mad_exchange:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: "{{ env_var('DBT_DATASET') }}"
+      location: "{{ env_var('GCP_REGION') }}"
+      threads: 4
+      job_execution_timeout_seconds: 300

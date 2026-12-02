@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: cur_exchange_rates
+    description: "Typed and cleaned rates, one row per currency x rate type x day, rate expressed per 1 unit."
+    columns:
+      - name: rate_id
+        data_tests: [unique, not_null]
+      - name: currency_code
+        data_tests: [not_null]
+      - name: rate_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['banknote_buy', 'banknote_sell', 'transfer_mid']
+      - name: unite_devise
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 10, 100, 1000]
+                quote: false

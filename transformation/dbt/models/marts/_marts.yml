@@ -1,0 +1,58 @@
+version: 2
+models:
+  - name: dim_currency
+    description: "SCD Type 1 currency dimension."
+    columns:
+      - name: currency_code
+        data_tests: [unique, not_null]
+      - name: region
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Maghreb', 'Gulf', 'Middle East', 'Africa', 'Europe', 'Americas', 'Asia', 'Oceania', 'unknown']
+  - name: dim_rate_type
+    columns:
+      - name: rate_type
+        data_tests: [unique, not_null]
+      - name: market
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['banknote', 'transfer']
+      - name: side
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['buy', 'sell', 'mid']
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: fact_exchange_rates
+    description: "Fact table. Grain: one currency x one rate type x one publication day."
+    columns:
+      - name: rate_id
+        data_tests: [unique, not_null]
+      - name: currency_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_currency')
+                field: currency_code
+      - name: rate_type
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_rate_type')
+                field: rate_type
+      - name: rate_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: rate_mad_per_unit
+        data_tests: [not_null]

@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('GCP_PROJECT_ID') }}"
+    schema: "{{ env_var('RAW_DATASET') }}"
+    tables:
+      - name: exchange_rates
+        identifier: "{{ env_var('RAW_TABLE') }}"
+        description: "Landing table loaded by collect/main.py (one row per endpoint x currency x publication day)."
+        # Bank Al-Maghrib publishes on business days only -> generous thresholds (weekends)
+        loaded_at_field: ingested_at
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 96, period: hour}

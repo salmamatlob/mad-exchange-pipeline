@@ -1,0 +1,19 @@
+# Local Airflow (instead of Cloud Composer, which is billed every hour even when idle).
+# Start:  cd transformation && docker compose up -d --build     ->  http://localhost:8090
+name: mad-exchange
+
+services:
+  airflow:
+    build: .
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      # gcloud application-default credentials, mounted read-only below
+      GOOGLE_APPLICATION_CREDENTIALS: /home/airflow/gcloud/application_default_credentials.json
+    volumes:
+      - ..:/opt/pipeline                                  # the whole repo (collect + dbt + config)
+      - ./dags:/opt/airflow/dags
+      - ${APPDATA}/gcloud:/home/airflow/gcloud:ro         # Windows: %APPDATA%\gcloud
+    ports:
+      - "8090:8080"

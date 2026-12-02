@@ -1,0 +1,31 @@
+currency_code,currency_name,country,region
+AED,UAE dirham,United Arab Emirates,Gulf
+AUD,Australian dollar,Australia,Oceania
+BHD,Bahraini dinar,Bahrain,Gulf
+BRL,Brazilian real,Brazil,Americas
+CAD,Canadian dollar,Canada,Americas
+CHF,Swiss franc,Switzerland,Europe
+CNY,Chinese yuan,China,Asia
+DKK,Danish krone,Denmark,Europe
+DZD,Algerian dinar,Algeria,Maghreb
+EGP,Egyptian pound,Egypt,Africa
+EUR,Euro,Euro area,Europe
+GBP,Pound sterling,United Kingdom,Europe
+GIP,Gibraltar pound,Gibraltar,Europe
+INR,Indian rupee,India,Asia
+JOD,Jordanian dinar,Jordan,Middle East
+JPY,Japanese yen,Japan,Asia
+KWD,Kuwaiti dinar,Kuwait,Gulf
+LYD,Libyan dinar,Libya,Maghreb
+MRO,Mauritanian ouguiya,Mauritania,Maghreb
+NOK,Norwegian krone,Norway,Europe
+OMR,Omani rial,Oman,Gulf
+QAR,Qatari riyal,Qatar,Gulf
+RUB,Russian ruble,Russia,Europe
+SAR,Saudi riyal,Saudi Arabia,Gulf
+SEK,Swedish krona,Sweden,Europe
+TND,Tunisian dinar,Tunisia,Maghreb
+TRY,Turkish lira,Turkey,Europe
+USD,US dollar,United States,Americas
+XOF,West African CFA franc,WAEMU,Africa
+ZAR,South African rand,South Africa,Africa
