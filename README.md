@@ -124,3 +124,17 @@ Clean up after the demo: `cd terraform && terraform destroy` and `docker compose
 
 - No secret, `.env`, `terraform.tfvars` or `*.tfstate` is committed (see `.gitignore`).
 - Costs: a few KB in Cloud Storage and BigQuery, inside the free tier. **Nothing billed while idle** (no Composer, no VM).
+
+## 10. Bonus: AI assistant (Gemini + BigQuery)
+
+`assistant/app.py` is a Streamlit chat: you ask a question in any language ("What is the euro rate today?"), **Gemini** (function calling) writes a SQL query, the app checks it and runs it on the **dbt marts in BigQuery**, then Gemini answers. Each answer shows the **SQL used**, so it can be verified.
+
+**No hallucination by design:**
+- strict instructions: every number/date must come from rows returned by BigQuery; no own knowledge, no forecasts, no financial advice;
+- code guardrail: if an answer contains a number but BigQuery returned no rows in that turn, the answer is replaced by "data not available";
+- read-only: only one `SELECT` on the `mad_dbt` dataset, max 100 MB scanned per question.
+
+Run: `cp assistant/.env.example assistant/.env` (add a free Gemini key) → `pip install -r assistant/requirements.txt` → `streamlit run assistant/app.py`
+
+![AI assistant](docs/ai_assistant.png)
+![Guardrail: no invented forecast](docs/ai_assistant_guardrail.png)
